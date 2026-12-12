@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>คำศัพท์ & สำนวน TGAT1 (ศัพท์1) - Flashcards</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 28px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      font-weight: 500;
+    }
+
+    .btn-shuffle {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-shuffle:active { transform: scale(0.96); }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .badge-review {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Swipe & 3D Flip Scene */
+    .scene {
+      width: 100%;
+      height: 360px;
+      perspective: 1100px;
+      margin-bottom: 16px;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .swipe-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      will-change: transform;
+    }
+
+    .swipe-wrapper.dragging {
+      transition: none;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 24px 40px;
+      text-align: center;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+      border: 2px solid #c7d2fe;
+      justify-content: flex-start;
+      padding-top: 52px;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+      max-width: 72%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .idiom-text {
+      font-size: 1.52rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .back-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: 255px;
+      padding-right: 2px;
+    }
+
+    .meaning-box {
+      background: #eef2ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid #e0e7ff;
+    }
+
+    .meaning-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6366f1;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .meaning-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.42;
+    }
+
+    .example-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .example-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #059669;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .example-text {
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 1.48;
+      font-weight: 500;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 13px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Swipe Stamps (รู้ / ทวนทีหลัง) */
+    .swipe-stamp {
+      position: absolute;
+      top: 52px;
+      padding: 6px 16px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      border: 3px solid;
+      transition: opacity 0.08s linear;
+    }
+
+    .stamp-known {
+      left: 20px;
+      color: var(--success);
+      border-color: var(--success);
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(-12deg);
+    }
+
+    .stamp-unknown {
+      right: 20px;
+      color: var(--danger);
+      border-color: var(--danger);
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(12deg);
+    }
+
+    .swipe-guide {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-unknown { background: var(--danger); }
+    .btn-unknown:hover { background: var(--danger-hover); }
+    .btn-known { background: var(--success); }
+    .btn-known:hover { background: var(--success-hover); }
+
+    /* Summary Screen */
+    .summary {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .score-box {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .score-item {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .score-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .summary-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>คำศัพท์ & สำนวน TGAT1</h1>
+    <p id="totalSubtitle">รวมทั้งหมด 208 รายการ (ปัดขวา = รู้ / ปัดซ้าย = ทวน)</p>
+  </header>
+
+  <div class="controls">
+    <select id="categorySelect" onchange="changeCategory()">
+      <option value="all">ทั้งหมดทุกหมวด (208 คำ)</option>
+      <option value="1">หมวด 1: คำศัพท์ทั่วไป & สังคม</option>
+      <option value="2">หมวด 2: กริยาวลี & โครงสร้างประโยค</option>
+      <option value="3">หมวด 3: 100+ Expressions ที่เจอบ่อย</option>
+      <option value="4">หมวด 4: 100+ Idioms สำนวนที่เจอบ่อย</option>
+    </select>
+    <button class="btn-shuffle" onclick="shuffleDeck()">🔀 สลับการ์ด</button>
+  </div>
+
+  <div id="studyArea">
+    <div class="status-bar">
+      <span id="counterText">การ์ดที่ 1 / 1</span>
+      <span id="modeBadge"></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="scene" id="cardScene">
+      <div class="swipe-wrapper" id="swipeWrapper">
+        <div class="swipe-stamp stamp-known" id="stampKnown">✅ รู้แล้ว</div>
+        <div class="swipe-stamp stamp-unknown" id="stampUnknown">🔁 ทวนทีหลัง</div>
+
+        <div class="card" id="flashcard">
+          <div class="card-face card-front">
+            <span class="card-tag" id="cardCatFront">หมวดหมู่</span>
+            <span class="card-num" id="cardNumFront">#1</span>
+            <div class="idiom-text" id="idiomText">Loading...</div>
+            <div class="hint">👆 แตะเพื่อพลิกดูคำแปล & ตัวอย่าง</div>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-tag" id="cardCatBack">คำแปลและตัวอย่างประโยค</span>
+            <span class="card-num" id="cardNumBack">#1</span>
+            <div class="back-content">
+              <div class="meaning-box">
+                <div class="meaning-label">คำแปล</div>
+                <div class="meaning-text" id="meaningText">...</div>
+              </div>
+              <div class="example-box">
+                <div class="example-label">💡 ตัวอย่างประโยค</div>
+                <div class="example-text" id="exampleText">...</div>
+              </div>
+            </div>
+            <div class="hint">👈 ปัดซ้าย: เก็บไว้ทวน | ปัดขวา: รู้ 👉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swipe-guide">
+      <span>⬅️ ปัดซ้าย (เก็บไว้ทวน)</span>
+      <span>ปัดขวา (รู้แล้ว) ➡️</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-unknown" onclick="triggerSwipe('left')">❌ เก็บไว้ทวน</button>
+      <button class="btn btn-known" onclick="triggerSwipe('right')">✅ รู้แล้ว</button>
+    </div>
+  </div>
+
+  <div class="summary" id="summaryArea">
+    <h2 id="summaryTitle">จบรอบนี้แล้ว! 🎉</h2>
+    <p id="summaryDesc" style="color: var(--muted);">สรุปผลการท่องจำของคุณ</p>
+    <div class="score-box">
+      <div class="score-item">
+        <div class="score-num" style="color: var(--success);" id="knownCount">0</div>
+        <div style="font-size: 0.88rem; color: var(--muted);">จำได้ (ปัดขวา)</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" style="color: var(--danger);" id="unknownCount">0</div>
+        <div style="font-size: 0.88rem; color: var(--muted);">เก็บไว้ทวน (ปัดซ้าย)</div>
+      </div>
+    </div>
+    <div class="summary-btns">
+      <button class="btn btn-primary" id="reviewBtn" onclick="startReview()">🔁 ทวนเฉพาะคำที่ปัดซ้าย</button>
+      <button class="btn btn-outline" onclick="changeCategory()">🔄 เริ่มใหม่ทั้งหมด</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const rawData = [
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "legislative (adj.)", th: "ทางนิติบัญญัติ / เกี่ยวกับการออกกฎหมาย", ex: "The government proposed a new legislative reform. (รัฐบาลเสนอร่างปฏิรูปทางนิติบัญญัติฉบับใหม่)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "legislature (n.)", th: "สภานิติบัญญัติ / รัฐสภา", ex: "The legislature voted to pass the healthcare bill. (สภานิติบัญญัติลงมติผ่านร่างกฎหมายสาธารณสุข)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "disposable (adj.)", th: "ที่ใช้แล้วทิ้ง", ex: "Please reduce the use of disposable plastic cups. (กรุณาลดการใช้แก้วพลาสติกแบบใช้แล้วทิ้ง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "undertake (v.)", th: "ดำเนินการ / รับปากว่าจะทำ", ex: "She agreed to undertake the research project. (เธอตกลงที่จะดำเนินการทำโครงการวิจัยนี้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "lenient (adj.)", th: "ผ่อนปรน / ใจดี / ไม่เข้มงวด", ex: "The judge was lenient with the first-time offender. (ผู้พิพากษาผ่อนปรนให้กับผู้กระทำผิดครั้งแรก)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "lucrative (adj.)", th: "ที่ได้กำไรงาม / ทำเงินได้มาก", ex: "He left his job to start a lucrative online business. (เขาลาออกจากงานเพื่อเริ่มธุรกิจออนไลน์ที่ทำกำไรงาม)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "disproportionately (adv.)", th: "อย่างไม่ได้สัดส่วน / อย่างไม่สมดุล", ex: "Low-income families are disproportionately affected by inflation. (ครอบครัวรายได้น้อยได้รับผลกระทบจากเงินเฟ้ออย่างไม่ได้สัดส่วน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "nuance (n.)", th: "ความแตกต่างเพียงเล็กน้อย / รายละเอียดปลีกย่อย", ex: "Translators must understand every nuance of the language. (นักแปลต้องเข้าใจทุกรายละเอียดปลีกย่อยของภาษา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "subtle (adj.)", th: "เนียนๆ / แยบยล / ไม่ชัดเจนตรงๆ", ex: "There is a subtle difference between the two colors. (มีความแตกต่างเพียงเล็กน้อยระหว่างสองสีนี้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "connotation (n.)", th: "ความหมายแฝง / นัยยะ", ex: "The word 'cheap' often carries a negative connotation. (คำว่า 'cheap' มักมีความหมายแฝงในแง่ลบ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "metaphor (n.)", th: "การเปรียบเปรย / อุปมา", ex: "Time is a thief is a common metaphor. (เวลาคือหัวขโมยเป็นการเปรียบเปรยที่ใช้กันทั่วไป)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "constrain / restrict (v.)", th: "จำกัด / บังคับ / กีดกัน", ex: "Budget cuts will constrain our ability to hire new staff. (การตัดงบประมาณจะจำกัดความสามารถในการจ้างพนักงานใหม่)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "vague / ambiguous (adj.)", th: "คลุมเครือ / ไม่ชัดเจน / กำกวม", ex: "His answer was too vague to be helpful. (คำตอบของเขาคลุมเครือเกินกว่าจะเป็นประโยชน์)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "recognize (v.)", th: "เล็งเห็น / ยอมรับ / จำได้", ex: "I didn't recognize you with your new haircut. (ฉันจำคุณไม่ได้เลยกับทรงผมใหม่นี้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "drenched / soaked (adj.)", th: "เปียกโชก", ex: "We got caught in the rain and arrived completely drenched. (เราติดฝนและมาถึงในสภาพเปียกโชกทั้งตัว)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "sarcastic / satirical (adj.)", th: "ประชดประชัน / เสียดสี", ex: "Don't take his sarcastic comments too seriously. (อย่าเก็บคำพูดประชดประชันของเขามาใส่ใจนัก)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "punctual (adj.)", th: "ตรงต่อเวลา", ex: "She is always punctual for morning meetings. (เธอตรงต่อเวลาสำหรับการประชุมตอนเช้าเสมอ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "mandate (n., v.)", th: "คำสั่ง / อาณัติ / บังคับตามกฎหมาย", ex: "The new law mandates that all drivers wear seatbelts. (กฎหมายใหม่บังคับให้ผู้ขับขี่ทุกคนคาดเข็มขัดนิรภัย)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "measure (n.)", th: "มาตรการ", ex: "The government introduced strict measures to control pollution. (รัฐบาลออกมาตรการเข้มงวดเพื่อควบคุมมลพิษ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "taboo (n., adj.)", th: "ข้อห้ามทางสังคม / เรื่องต้องห้าม", ex: "Mental health used to be a taboo topic in many cultures. (สุขภาพจิตเคยเป็นเรื่องต้องห้ามในหลายวัฒนธรรม)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "profanity (n.)", th: "คำหยาบคาย / คำสบถ", ex: "Profanity is not allowed during live broadcasts. (ไม่อนุญาตให้ใช้คำหยาบคายระหว่างการออกอากาศสด)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "takeaway (n.)", th: "ข้อคิด / ประเด็นสำคัญที่ได้", ex: "The main takeaway from the seminar is to start saving early. (ข้อคิดหลักจากงานสัมมนาคือให้เริ่มออมเงินตั้งแต่เนิ่นๆ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "mounting (adj.)", th: "ที่เพิ่มขึ้นเรื่อยๆ", ex: "The company faces mounting pressure from investors. (บริษัทเผชิญกับแรงกดดันที่เพิ่มขึ้นเรื่อยๆ จากนักลงทุน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "perpetuate (v.)", th: "ทำให้คงอยู่ต่อไป / ตอกย้ำ", ex: "Media stereotypes can perpetuate false beliefs. (ภาพจำในสื่อสามารถตอกย้ำความเชื่อผิดๆ ให้คงอยู่ต่อไป)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "discreet (adj.)", th: "ระมัดระวัง / สุขุม / ไม่เปิดเผย", ex: "Please be discreet about this confidential information. (กรุณาระมัดระวังในการเก็บข้อมูลลับนี้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "euphemism (n.)", th: "คำสุภาพ / คำเลี่ยงที่ใช้แทนคำตรงๆ ที่รุนแรง", ex: "'Passed away' is a common euphemism for 'died'. ('จากไปอย่างสงบ' เป็นคำสุภาพที่ใช้แทนคำว่า 'ตาย')" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "stigma (n.)", th: "ตราบาป / ความอัปยศ", ex: "We need to remove the stigma surrounding therapy. (เราต้องลบตราบาปเกี่ยวกับการเข้ารับการบำบัดทางจิต)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "hypocrisy (n.)", th: "ความหน้าไหว้หลังหลอก / สองมาตรฐาน / เสแสร้ง", ex: "People are tired of the hypocrisy of dishonest politicians. (ผู้คนเบื่อหน่ายความหน้าไหว้หลังหลอกของนักการเมืองที่ไม่ซื่อสัตย์)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "insidious (adj.)", th: "ร้ายกาจ / แฝงเร้นอย่างช้าๆ แต่เป็นอันตราย", ex: "High blood pressure is an insidious condition with few symptoms. (ความดันโลหิตสูงเป็นภาวะที่อันตรายแบบเงียบๆ โดยแทบไม่มีอาการ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "candor (n.)", th: "ความตรงไปตรงมา / ความซื่อสัตย์", ex: "I appreciate your candor in giving me honest feedback. (ฉันชื่นชมความตรงไปตรงมาของคุณในการให้คำติชม)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "gridlock (n.)", th: "การจราจรติดขัดอย่างหนัก / ภาวะชะงักงัน", ex: "Heavy rain caused total gridlock across the city center. (ฝนตกหนักทำให้การจราจรติดขัดอย่างหนักทั่วใจกลางเมือง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "commuters (n.)", th: "ผู้เดินทางไปทำงานไป-กลับเป็นประจำ", ex: "Morning commuters faced delays due to train maintenance. (ผู้เดินทางไปทำงานตอนเช้าเผชิญความล่าช้าจากการซ่อมบำรุงรถไฟ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "amnesia (n.)", th: "โรคความจำเสื่อม", ex: "He suffered from temporary amnesia after the accident. (เขามีอาการความจำเสื่อมชั่วคราวหลังเกิดอุบัติเหตุ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "emerging (adj.)", th: "ที่กำลังเกิดขึ้นใหม่ / กำลังเป็นที่รู้จัก", ex: "Solar power is a rapidly emerging market. (พลังงานแสงอาทิตย์เป็นตลาดที่กำลังเติบโตอย่างรวดเร็ว)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "discharge (v.)", th: "ปล่อยตัว / ให้ออกจากโรงพยาบาล / ไล่ออก", ex: "The patient was discharged from the hospital yesterday. (ผู้ป่วยได้รับอนุญาตให้ออกจากโรงพยาบาลเมื่อวานนี้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "diligent / industrious (adj.)", th: "ขยันหมั่นเพียร / อุตสาหะ", ex: "Diligent students always review their notes after class. (นักเรียนที่ขยันหมั่นเพียรจะทบทวนบันทึกหลังเลิกเรียนเสมอ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "ominous (adj.)", th: "เป็นลางร้าย / น่ากลัว", ex: "Dark ominous clouds gathered before the storm. (เมฆดำทะมึนที่เป็นลางร้ายก่อตัวขึ้นก่อนพายุจะมา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "deport (v.)", th: "เนรเทศ / ส่งกลับประเทศ", ex: "Illegal immigrants may be deported back to their home country. (ผู้เข้าเมืองผิดกฎหมายอาจถูกเนรเทศกลับประเทศต้นทาง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "portray (v.)", th: "แสดงให้เห็น / สะท้อนภาพ / รับบท", ex: "The film portrays the struggles of working-class families. (ภาพยนตร์เรื่องนี้สะท้อนภาพการต่อสู้ของครอบครัวชนชั้นแรงงาน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "implicit vs explicit (adj.)", th: "ไม่ชัดเจน (โดยนัย) vs ชัดเจนตรงไปตรงมา", ex: "She gave her implicit approval without saying a word. (เธออนุญาตโดยนัยโดยไม่ได้พูดอะไรออกมา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "indigenous (adj.)", th: "พื้นเมือง / ดั้งเดิม", ex: "We should respect the rights of indigenous peoples. (เราควรเคารพสิทธิของชนพื้นเมือง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "exquisite (adj.)", th: "ประณีต / วิจิตรงดงาม", ex: "The artist created an exquisite piece of jewelry. (ศิลปินสร้างสรรค์เครื่องประดับที่ประณีตงดงาม)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "empathetic (adj.)", th: "เห็นอกเห็นใจ / เข้าใจความรู้สึกผู้อื่น", ex: "A good leader must be empathetic toward their team. (ผู้นำที่ดีต้องมีความเห็นอกเห็นใจต่อทีมงาน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "viable / feasible / attainable (adj.)", th: "ที่เป็นไปได้ / ทำได้จริง", ex: "We need to find a viable solution to the energy crisis. (เราต้องหาทางออกที่ทำได้จริงสำหรับวิกฤตพลังงาน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "pact / accord (n.)", th: "สนธิสัญญา / ข้อตกลง", ex: "The two nations signed a peace accord last week. (ทั้งสองประเทศลงนามในสนธิสัญญาสันติภาพเมื่อสัปดาห์ที่แล้ว)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "enduring / durable (adj.)", th: "คงทน / ยั่งยืน / ยาวนาน", ex: "Their friendship has proved enduring over the decades. (มิตรภาพของพวกเขาพิสูจน์แล้วว่ายั่งยืนตลอดหลายทศวรรษ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "tentative (adj.)", th: "ไม่แน่นอน / ชั่วคราว / ร่างไว้ก่อน", ex: "We have set a tentative date for the conference. (เราได้กำหนดวันจัดประชุมแบบคร่าวๆ ไว้แล้ว)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "dispensable (adj.)", th: "ที่ไม่จำเป็น / ไม่มีค่าสำคัญ", ex: "No one on this team is dispensable; everyone matters. (ไม่มีใครในทีมนี้ที่ไม่จำเป็น ทุกคนล้วนสำคัญ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "compel / coerce / oblige (v.)", th: "บังคับ / บังคับใช้", ex: "Bad weather compelled us to cancel the outdoor event. (สภาพอากาศเลวร้ายบังคับให้เราต้องยกเลิกงานกลางแจ้ง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "despise / detest / abhor (v.)", th: "เกลียดชัง / รังเกียจ", ex: "He despises anyone who treats animals cruelly. (เขาเกลียดชังทุกคนที่ปฏิบัติต่อสัตว์อย่างโหดร้าย)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "eradicate / eliminate (v.)", th: "กำจัดให้สิ้นซาก / ถอนรากถอนโคน", ex: "Vaccines helped eradicate many deadly diseases. (วัคซีนช่วยกำจัดโรคร้ายแรงหลายชนิดให้หมดไป)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "prominent / dominant (adj.)", th: "โดดเด่น / มีอำนาจเหนือ", ex: "She played a prominent role in the civil rights movement. (เธอมีบทบาทโดดเด่นในขบวนการสิทธิพลเมือง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "manipulate (v.)", th: "บงการ / ชักใย / ควบคุม", ex: "Don't let advertisers manipulate your emotions. (อย่าปล่อยให้นักโฆษณาบงการอารมณ์ของคุณ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "vigilant / prudent (adj.)", th: "ระมัดระวัง / รอบคอบ / ตื่นตัว", ex: "Drivers must remain vigilant in heavy fog. (ผู้ขับขี่ต้องระมัดระวังตัวอยู่เสมอในสภาพหมอกลงจัด)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "reckless / negligent (adj.)", th: "ประมาท / เลินเล่อ / ไม่ยั้งคิด", ex: "He was fined for reckless driving on the highway. (เขาถูกปรับฐานขับรถประมาทบนทางหลวง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "compulsory / mandatory (adj.)", th: "ที่บังคับ / จำเป็นต้องทำ", ex: "Mathematics is a compulsory subject in high school. (คณิตศาสตร์เป็นวิชาบังคับในระดับมัธยมปลาย)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "circumvent / evade (v.)", th: "หลีกเลี่ยง / เลี่ยงบาลี", ex: "Some companies try to circumvent tax laws. (บางบริษัทพยายามหลีกเลี่ยงกฎหมายภาษี)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "counterfeit / forged / bogus (adj.)", th: "ปลอม / ไม่แท้", ex: "The police seized millions of counterfeit banknotes. (ตำรวจยึดธนบัตรปลอมได้มูลค่าหลายล้าน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "catastrophe / calamity (n.)", th: "หายนะ / ภัยพิบัติร้ายแรง", ex: "The oil spill was an ecological catastrophe. (การรั่วไหลของน้ำมันเป็นหายนะทางระบบนิเวศ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "demolish / devastate (v.)", th: "ทำลายล้าง / รื้อถอน", ex: "The hurricane devastated the coastal town. (พายุเฮอริเคนทำลายล้างเมืองชายฝั่งจนพังพินาศ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "thwart / impede (v.)", th: "ขัดขวาง / กีดกัน", ex: "Security forces managed to thwart the attack. (กองกำลังรักษาความปลอดภัยสามารถขัดขวางการโจมตีไว้ได้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "disclose / divulge (v.)", th: "เปิดเผย (ความลับ/ข้อมูล)", ex: "The company refused to disclose its financial details. (บริษัทปฏิเสธที่จะเปิดเผยรายละเอียดทางการเงิน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "recuperate (v.)", th: "พักฟื้น / ฟื้นตัว", ex: "She spent two weeks at home to recuperate from surgery. (เธอใช้เวลาสองสัปดาห์ที่บ้านเพื่อพักฟื้นจากการผ่าตัด)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "obstinate / stubborn (adj.)", th: "ดื้อรั้น / หัวแข็ง", ex: "He is too stubborn to admit that he made a mistake. (เขาดื้อรั้นเกินกว่าจะยอมรับว่าตัวเองทำผิดพลาด)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "endeavor (n., v.)", th: "ความพยายาม / พยายามอย่างยิ่ง", ex: "We will endeavor to deliver your order on time. (เราจะพยายามอย่างยิ่งที่จะจัดส่งสินค้าให้ตรงเวลา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "succumb (v.)", th: "ยอมจำนน / แพ้ / เสียชีวิต", ex: "Many patients eventually succumbed to the illness. (ผู้ป่วยจำนวนมากพ่ายแพ้ต่อโรคร้ายในที่สุด)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "evacuate (v.)", th: "อพยพ (หนีภัย)", ex: "Residents were ordered to evacuate before the flood hit. (ประชาชนได้รับคำสั่งให้อพยพก่อนน้ำท่วมจะมาถึง)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "appraise / evaluate / assess (v.)", th: "ประเมินผล / ตีราคา", ex: "Teachers evaluate students' progress throughout the year. (ครูประเมินพัฒนาการของนักเรียนตลอดทั้งปี)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "disparate / diverse (adj.)", th: "หลากหลาย / แตกต่างกันมาก", ex: "The group brings together people from disparate backgrounds. (กลุ่มนี้รวบรวมผู้คนจากภูมิหลังที่หลากหลายเข้าด้วยกัน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "precarious / perilous (adj.)", th: "อันตราย / ไม่มั่นคง / เสี่ยง", ex: "The climbers were in a precarious position on the cliff. (นักปีนเขาอยู่ในตำแหน่งที่อันตรายบนหน้าผา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "invaluable (adj.)", th: "ล้ำค่า / ประเมินค่าไม่ได้ (มีค่ามาก)", ex: "Her advice proved invaluable during the crisis. (คำแนะนำของเธอมีค่าอย่างยิ่งในช่วงวิกฤต)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "impeccable / flawless (adj.)", th: "ไร้ที่ติ / สมบูรณ์แบบ", ex: "His English pronunciation is practically impeccable. (การออกเสียงภาษาอังกฤษของเขาแทบจะไร้ที่ติ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "loophole (n.)", th: "ช่องโหว่ทางกฎหมาย / ข้อบกพร่อง", ex: "Lawmakers closed a loophole that allowed tax evasion. (ฝ่ายนิติบัญญัติปิดช่องโหว่ที่เปิดโอกาสให้หนีภาษี)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "retaliate (v.)", th: "ตอบโต้ / แก้แค้น", ex: "The country threatened to retaliate with higher tariffs. (ประเทศดังกล่าวขู่ว่าจะตอบโต้ด้วยการขึ้นภาษีศุลกากร)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "comprehend / grasp / fathom (v.)", th: "เข้าใจอย่างถ่องแท้", ex: "It is hard to fathom the scale of the universe. (เป็นการยากที่จะเข้าใจขนาดอันกว้างใหญ่ของจักรวาล)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "disparity / inequality (n.)", th: "ความไม่เท่าเทียม / ความเหลื่อมล้ำ", ex: "There is a growing disparity between rich and poor. (มีความเหลื่อมล้ำที่เพิ่มมากขึ้นระหว่างคนรวยกับคนจน)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "persevere (v.)", th: "พยายามอย่างอดทน / ไม่ย่อท้อ", ex: "Despite many failures, she persevered and succeeded. (แม้จะล้มเหลวหลายครั้ง เธอก็ไม่ย่อท้อและประสบความสำเร็จ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "equitable (adj.)", th: "เป็นธรรม / เสมอภาค", ex: "We need an equitable distribution of resources. (เราต้องการการกระจายทรัพยากรอย่างเป็นธรรม)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "skeptical / unconvinced (adj.)", th: "คลางแคลงใจ / ไม่ปักใจเชื่อ", ex: "Many scientists remain skeptical about the new claim. (นักวิทยาศาสตร์หลายคนยังคงคลางแคลงใจต่อคำกล่าวอ้างใหม่นี้)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "transcend / surpass (v.)", th: "ก้าวข้าม / เหนือกว่า", ex: "Great music transcends language barriers. (ดนตรีที่ยอดเยี่ยมก้าวข้ามกำแพงภาษา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "vulnerable / susceptible (adj.)", th: "อ่อนแอ / เปราะบาง / อ่อนไหวง่าย", ex: "Young children are particularly vulnerable to the virus. (เด็กเล็กมีความเสี่ยงต่อไวรัสชนิดนี้เป็นพิเศษ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "paramount / crucial / vital (adj.)", th: "สำคัญอย่างยิ่ง / สำคัญที่สุด", ex: "Safety is of paramount importance in the laboratory. (ความปลอดภัยมีความสำคัญสูงสุดในห้องปฏิบัติการ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "discrepancy (n.)", th: "ความไม่ลงรอยกัน / ความคลาดเคลื่อน", ex: "There is a discrepancy between the two financial reports. (มีความคลาดเคลื่อนระหว่างรายงานทางการเงินสองฉบับ)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "conducive (adj.)", th: "ที่เอื้ออำนวย / มีส่วนช่วยให้เกิด", ex: "A quiet room is conducive to good studying. (ห้องที่เงียบสงบเอื้ออำนวยต่อการอ่านหนังสือที่ดี)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "beguile (v.)", th: "ล่อลวง / ทำให้หลงใหล", ex: "Don't be beguiled by his charming promises. (อย่าหลงเชื่อคำสัญญาที่สวยหรูของเขา)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "entrenched / rooted (adj.)", th: "ฝังรากลึก", ex: "Old habits are deeply entrenched and hard to change. (นิสัยเก่าๆ ฝังรากลึกและเปลี่ยนแปลงได้ยาก)" },
+    { cat: "1", catName: "หมวด 1: คำศัพท์ทั่วไป & สังคม", en: "apathy (n.)", th: "ความเฉยเมย / ไม่แยแส", ex: "Voter apathy led to a very low turnout. (ความเฉยเมยของผู้มีสิทธิเลือกตั้งทำให้มีผู้มาใช้สิทธิน้อยมาก)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "play a role in + N./V.ing", th: "มีบทบาทสำคัญต่อ...", ex: "Technology plays a major role in modern education. (เทคโนโลยีมีบทบาทสำคัญอย่างมากต่อการศึกษาสมัยใหม่)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "have difficulty + V.ing", th: "มีความยากลำบากในการทำ...", ex: "Many learners have difficulty pronouncing English vowels. (ผู้เรียนจำนวนมากมีความยากลำบากในการออกเสียงสระภาษาอังกฤษ)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "place sth under scrutiny", th: "จับตามอง / ตรวจสอบอย่างละเอียด", ex: "The minister's actions were placed under intense scrutiny. (การกระทำของรัฐมนตรีถูกจับตามองและตรวจสอบอย่างเข้มข้น)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "be composed of / consist of", th: "ประกอบด้วย", ex: "Water is composed of hydrogen and oxygen. (น้ำประกอบด้วยไฮโดรเจนและออกซิเจน)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "level off (phr.v.)", th: "ทรงตัว / คงที่ (ไม่เพิ่มไม่ลด)", ex: "After months of rising, housing prices finally leveled off. (หลังจากพุ่งสูงขึ้นหลายเดือน ราคาบ้านก็เริ่มทรงตัวในที่สุด)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "take to the street (phr.v.)", th: "ออกมาเดินขบวนประท้วงบนท้องถนน", ex: "Thousands of citizens took to the streets to demand reform. (ประชาชนหลายพันคนออกมาเดินขบวนบนท้องถนนเพื่อเรียกร้องการปฏิรูป)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "dispose of / do away with", th: "กำจัด / ทิ้ง / ยกเลิก", ex: "Please dispose of hazardous waste properly. (กรุณากำจัดขยะอันตรายอย่างถูกวิธี)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "pose a threat to", th: "เป็นภัยคุกคามต่อ...", ex: "Climate change poses a serious threat to coastal cities. (การเปลี่ยนแปลงสภาพภูมิอากาศเป็นภัยคุกคามร้ายแรงต่อเมืองชายฝั่ง)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "in an attempt to + V.inf", th: "เพื่อที่จะ / ในความพยายามที่จะ...", ex: "He worked overtime in an attempt to finish the report. (เขาทำงานล่วงเวลาเพื่อที่จะทำรายงานให้เสร็จ)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "be faced with + N.", th: "เผชิญหน้ากับ...", ex: "The company is faced with severe financial difficulties. (บริษัทกำลังเผชิญกับความยากลำบากทางการเงินอย่างรุนแรง)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "be regarded as / be seen as", th: "ถูกมองว่าเป็น...", ex: "Einstein is widely regarded as a genius. (ไอน์สไตน์ได้รับการยอมรับอย่างกว้างขวางว่าเป็นอัจฉริยะ)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "in response to", th: "เพื่อตอบสนองต่อ / เนื่องจาก", ex: "The company lowered prices in response to customer demand. (บริษัทลดราคาสินค้าเพื่อตอบสนองต่อความต้องการของลูกค้า)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "result in + N.", th: "ส่งผลให้เกิด / นำไปสู่...", ex: "Carelessness often results in unnecessary accidents. (ความประมาทมักส่งผลให้เกิดอุบัติเหตุที่ไม่จำเป็น)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "look into (phr.v.)", th: "ตรวจสอบ / สืบสวน", ex: "Police are looking into the cause of the fire. (ตำรวจกำลังสืบสวนหาสาเหตุของเพลิงไหม้)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "in the face of", th: "แม้ว่าจะต้องเผชิญกับ...", ex: "She remained calm in the face of danger. (เธอยังคงสงบนิ่งแม้จะต้องเผชิญกับอันตราย)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "associate sth with sth", th: "เชื่อมโยงสิ่งหนึ่งเข้ากับอีกสิ่งหนึ่ง", ex: "People often associate summer with beach holidays. (ผู้คนมักเชื่อมโยงฤดูร้อนเข้ากับการไปเที่ยวทะเล)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "in retrospect / in hindsight", th: "เมื่อมองย้อนกลับไป", ex: "In hindsight, I should have studied harder for the exam. (เมื่อมองย้อนกลับไป ฉันน่าจะตั้งใจอ่านหนังสือสอบให้มากกว่านี้)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "dismiss sth as", th: "ไม่สนใจ / มองข้ามว่าเป็นแค่...", ex: "Critics dismissed the movie as boring and predictable. (นักวิจารณ์มองข้ามหนังเรื่องนี้ว่าเป็นแค่งานที่น่าเบื่อและเดาทางได้)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "place emphasis on", th: "ให้ความสำคัญ / เน้นย้ำไปที่...", ex: "This school places great emphasis on critical thinking. (โรงเรียนนี้ให้ความสำคัญอย่างมากกับการคิดเชิงวิเคราะห์)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "fizzle out / fade away", th: "ค่อยๆ จืดจางลง / หายไป", ex: "Initial excitement about the project soon fizzled out. (ความตื่นเต้นในช่วงแรกเกี่ยวกับโครงการค่อยๆ จางหายไปในไม่ช้า)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "spiral into", th: "บานปลายกลายเป็น...", ex: "A minor argument quickly spiraled into a major fight. (การโต้เถียงเล็กน้อยบานปลายกลายเป็นการทะเลาะครั้งใหญ่ได้อย่างรวดเร็ว)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "take into account", th: "นำมาพิจารณา / คำนึงถึง", ex: "We must take traffic delays into account when planning. (เราต้องคำนึงถึงความล่าช้าของการจราจรเวลาวางแผน)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "lay the groundwork", th: "วางรากฐาน / สร้างพื้นฐาน", ex: "These early experiments laid the groundwork for modern medicine. (การทดลองยุคแรกเหล่านี้ได้วางรากฐานให้กับการแพทย์สมัยใหม่)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "bring about (phr.v.)", th: "ก่อให้เกิด / ทำให้เกิดการเปลี่ยนแปลง", ex: "Social media has brought about huge changes in communication. (โซเชียลมีเดียก่อให้เกิดการเปลี่ยนแปลงครั้งใหญ่ในการสื่อสาร)" },
+    { cat: "2", catName: "หมวด 2: กริยาวลี & โครงสร้างประโยค", en: "take sth for granted", th: "เห็นเป็นของตาย / ไม่เห็นคุณค่า", ex: "We often take clean water for granted until it runs out. (เรามักมองข้ามคุณค่าของน้ำสะอาดจนกว่ามันจะหมดไป)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "as a matter of fact", th: "ที่จริงแล้วนะ / ตามความเป็นจริง", ex: "As a matter of fact, I have already finished the assignment. (ที่จริงแล้วนะ ฉันทำงานที่ได้รับมอบหมายเสร็จเรียบร้อยแล้ว)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "at stake", th: "ตกอยู่ในความเสี่ยง / มีผลได้ผลเสีย", ex: "Thousands of jobs are at stake if the factory closes. (งานนับพันตำแหน่งกำลังตกอยู่ในความเสี่ยงหากโรงงานปิดตัวลง)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "by contrast", th: "ในทางตรงกันข้าม", ex: "Summer is hot; by contrast, winter is freezing cold. (ฤดูร้อนอากาศร้อน ในทางตรงกันข้าม ฤดูหนาวหนาวจัด)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "by no means", th: "ไม่เลยสักนิด / ไม่อย่างแน่นอน", ex: "Passing the test is by no means an easy task. (การสอบผ่านไม่ใช่เรื่องง่ายเลยสักนิด)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "carry out", th: "ดำเนินการ / ปฏิบัติ", ex: "Scientists will carry out further tests next month. (นักวิทยาศาสตร์จะดำเนินการทดสอบเพิ่มเติมในเดือนหน้า)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "come into effect", th: "เริ่มมีผลบังคับใช้", ex: "The new tax regulations will come into effect in January. (กฎระเบียบภาษีใหม่จะเริ่มมีผลบังคับใช้ในเดือนมกราคม)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "come up with", th: "คิดค้น / เสนอ (ไอเดีย/ทางออก)", ex: "She came up with a brilliant idea for the campaign. (เธอคิดไอเดียที่ยอดเยี่ยมสำหรับแคมเปญนี้ขึ้นมาได้)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "for the most part", th: "โดยส่วนใหญ่แล้ว", ex: "For the most part, the audience enjoyed the show. (โดยส่วนใหญ่แล้ว ผู้ชมต่างสนุกสนานกับการแสดง)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "give rise to", th: "ก่อให้เกิด / เป็นสาเหตุให้", ex: "Poor sanitation can give rise to serious diseases. (สุขอนามัยที่ไม่ดีสามารถก่อให้เกิดโรคร้ายแรงได้)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "go hand in hand", th: "ไปด้วยกัน / ควบคู่กันไป", ex: "Good nutrition and regular exercise go hand in hand. (โภชนาการที่ดีและการออกกำลังกายสม่ำเสมอเป็นของคู่กัน)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in advance", th: "ล่วงหน้า", ex: "You need to book your tickets at least a week in advance. (คุณต้องจองตั๋วล่วงหน้าอย่างน้อยหนึ่งสัปดาห์)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in line with", th: "สอดคล้องกับ / เป็นไปตาม", ex: "Our salary policy is in line with industry standards. (นโยบายเงินเดือนของเราสอดคล้องกับมาตรฐานอุตสาหกรรม)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in terms of", th: "ในแง่ของ / ในเรื่องของ", ex: "In terms of quality, this phone is unbeatable. (ในแง่ของคุณภาพ โทรศัพท์เครื่องนี้หาตัวจับยาก)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in the long run", th: "ในระยะยาว", ex: "Buying a quality product saves money in the long run. (การซื้อสินค้าคุณภาพดีช่วยประหยัดเงินในระยะยาว)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "make up for", th: "ชดเชย / ทดแทน", ex: "He worked on Sunday to make up for lost time. (เขาทำงานในวันอาทิตย์เพื่อชดเชยเวลาที่เสียไป)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "on behalf of", th: "ในนามของ / แทน", ex: "I would like to thank you on behalf of the entire team. (ผมขอขอบคุณคุณในนามของทีมงานทั้งหมด)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "prior to", th: "ก่อนหน้า", ex: "Please arrive 15 minutes prior to your appointment. (กรุณามาถึงก่อนเวลานัดหมาย 15 นาที)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "rule out", th: "ตัดความเป็นไปได้ / ตัดชื่อออก", ex: "Doctors have not ruled out the possibility of an infection. (แพทย์ยังไม่ตัดความเป็นไปได้ของการติดเชื้อ)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "with regard to", th: "เกี่ยวกับ / ในเรื่องที่เกี่ยวกับ", ex: "I am writing to you with regard to your recent application. (ฉันเขียนจดหมายถึงคุณเกี่ยวกับใบสมัครล่าสุดของคุณ)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "account for", th: "อธิบายสาเหตุ / คิดเป็นสัดส่วน", ex: "Online sales account for 40% of our total revenue. (ยอดขายออนไลน์คิดเป็น 40% ของรายได้ทั้งหมดของเรา)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "at odds with", th: "ขัดแย้งกับ / ไม่ลงรอยกับ", ex: "His actions are completely at odds with his words. (การกระทำของเขาขัดแย้งกับคำพูดโดยสิ้นเชิง)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "by and large", th: "โดยทั่วไป / โดยรวมแล้ว", ex: "By and large, the new system works very smoothly. (โดยรวมแล้ว ระบบใหม่ทำงานได้อย่างราบรื่นมาก)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "come to light", th: "ถูกเปิดเผย / ปรากฏความจริง", ex: "New evidence came to light during the investigation. (หลักฐานใหม่ถูกเปิดเผยขึ้นระหว่างการสืบสวน)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "fall short of", th: "ไม่ถึงตามที่หวัง / ต่ำกว่าเป้า", ex: "Sales this quarter fell short of our expectations. (ยอดขายไตรมาสนี้ต่ำกว่าที่เราคาดหวังไว้)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in favor of", th: "สนับสนุน / เห็นด้วยกับ", ex: "Most members voted in favor of the new proposal. (สมาชิกส่วนใหญ่ลงคะแนนสนับสนุนข้อเสนอใหม่)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "stand in the way of", th: "เป็นอุปสรรค / ขัดขวาง", ex: "Nothing will stand in the way of her achieving her dreams. (ไม่มีอะไรมาขัดขวางเธอจากการทำตามความฝันได้)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "to a certain extent", th: "ในระดับหนึ่ง / บ้าง", ex: "I agree with your opinion to a certain extent. (ฉันเห็นด้วยกับความคิดเห็นของคุณในระดับหนึ่ง)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "at first glance", th: "แวบแรกที่เห็น / เมื่อมองเผินๆ", ex: "At first glance, the problem seemed very simple. (เมื่อมองเผินๆ ปัญหานี้ดูเหมือนจะง่ายมาก)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "bear in mind", th: "จำไว้ / คำนึงไว้", ex: "Bear in mind that the train leaves at 6 AM sharp. (จำไว้ว่าขบวนรถไฟจะออกเวลา 6 โมงเช้าตรง)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "come at a cost", th: "มีราคาที่ต้องจ่าย / แลกมาด้วยความสูญเสีย", ex: "Rapid economic growth often comes at a cost to the environment. (การเติบโตทางเศรษฐกิจอย่างรวดเร็วมักต้องแลกมาด้วยความเสียหายต่อสิ่งแวดล้อม)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "cut back on / cut down on", th: "ลดการใช้ / ลดปริมาณ", ex: "I'm trying to cut down on sugar and caffeine. (ฉันกำลังพยายามลดน้ำตาลและคาเฟอีน)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "date back to", th: "ย้อนกลับไปถึง / มีอายุตั้งแต่", ex: "This ancient temple dates back to the 12th century. (วัดโบราณแห่งนี้มีอายุย้อนกลับไปถึงศตวรรษที่ 12)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "far-reaching effects", th: "ผลกระทบในวงกว้าง", ex: "The new policy will have far-reaching effects on education. (นโยบายใหม่จะมีผลกระทบในวงกว้างต่อการศึกษา)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "keep pace with", th: "ตามให้ทัน / ก้าวให้ทัน", ex: "Workers must learn new skills to keep pace with technology. (คนทำงานต้องเรียนรู้ทักษะใหม่ๆ เพื่อให้ก้าวทันเทคโนโลยี)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "on the grounds that", th: "ด้วยเหตุผลที่ว่า / เพราะว่า", ex: "His request was rejected on the grounds that it was too costly. (คำขอของเขาถูกปฏิเสธด้วยเหตุผลที่ว่ามันมีค่าใช้จ่ายสูงเกินไป)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "out of proportion", th: "เกินเหตุ / ไม่สมส่วน", ex: "The media blew the minor incident out of proportion. (สื่อตีข่าวเหตุการณ์เล็กน้อยนี้ให้ใหญ่โตเกินเหตุ)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "reach a consensus", th: "เห็นพ้องต้องกัน / บรรลุฉันทามติ", ex: "After hours of debate, the committee reached a consensus. (หลังจากถกเถียงหลายชั่วโมง คณะกรรมการก็เห็นพ้องต้องกัน)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "run counter to", th: "ขัดแย้งกับ / สวนทางกับ", ex: "These results run counter to our original hypothesis. (ผลลัพธ์เหล่านี้สวนทางกับสมมติฐานเดิมของเรา)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "set a precedent", th: "สร้างบรรทัดฐาน / เป็นตัวอย่างแรก", ex: "The court's decision will set a precedent for future cases. (คำตัดสินของศาลจะสร้างบรรทัดฐานสำหรับคดีในอนาคต)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "shed light on", th: "ทำให้เข้าใจมากขึ้น / ให้ความกระจ่าง", ex: "The new study sheds light on how sleep affects memory. (งานวิจัยใหม่ช่วยให้เข้าใจมากขึ้นว่าการนอนส่งผลต่อความจำอย่างไร)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "at the expense of", th: "โดยแลกมากับ / ทำให้เสีย...", ex: "He achieved career success at the expense of his health. (เขาประสบความสำเร็จในหน้าที่การงานโดยแลกมากับสุขภาพของตัวเอง)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in essence", th: "โดยสรุป / โดยเนื้อแท้แล้ว", ex: "In essence, both plans aim to reduce operating costs. (โดยเนื้อแท้แล้ว ทั้งสองแผนมีเป้าหมายเพื่อลดต้นทุนการดำเนินงาน)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in light of", th: "เมื่อพิจารณาจาก / เนื่องจาก", ex: "In light of recent events, we have updated our safety rules. (เมื่อพิจารณาจากเหตุการณ์ล่าสุด เราได้ปรับปรุงกฎความปลอดภัยใหม่)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "by virtue of", th: "เนื่องจาก / โดยอาศัยอำนาจของ", ex: "She got the job by virtue of her extensive experience. (เธอได้งานนี้เนื่องจากประสบการณ์อันโชกโชนของเธอ)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "come to a halt", th: "หยุดชะงักลง", ex: "Production came to a halt due to a power outage. (การผลิตหยุดชะงักลงเนื่องจากไฟฟ้าดับ)" },
+    { cat: "3", catName: "หมวด 3: Expressions ที่เจอบ่อย", en: "in the absence of", th: "ในขณะที่ไม่มี / หากปราศจาก", ex: "In the absence of clear proof, we cannot blame anyone. (หากปราศจากหลักฐานที่ชัดเจน เราไม่สามารถกล่าวโทษใครได้)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "over the moon / on cloud nine", th: "ดีใจสุดๆ / มีความสุขมาก", ex: "She was over the moon when she got accepted into university. (เธอดีใจสุดๆ เมื่อสอบติดมหาวิทยาลัย)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "break the ice", th: "เริ่มคุยเพื่อละลายพฤติกรรม / ลดความเกร็ง", ex: "The host told a funny joke to break the ice. (เจ้าภาพเล่าเรื่องตลกเพื่อลดความเกร็งในวงสนทนา)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "spill the beans", th: "เผลอพูดความลับออกมา", ex: "Who spilled the beans about the surprise party? (ใครเป็นคนหลุดปากเรื่องปาร์ตี้เซอร์ไพรส์เนี่ย?)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "cost an arm and a leg", th: "แพงหูฉี่ / ราคาแพงมาก", ex: "Repairing that luxury car will cost an arm and a leg. (การซ่อมรถหรูคันนั้นแพงหูฉี่แน่นอน)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "under the weather", th: "รู้สึกไม่ค่อยสบาย / ป่วยนิดหน่อย", ex: "I'm feeling a bit under the weather today, so I'll stay home. (วันนี้ฉันรู้สึกไม่ค่อยสบาย เลยจะพักอยู่บ้าน)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "hit the nail on the head", th: "พูดได้ตรงจุดเป๊ะ / ถูกต้องแม่นยำ", ex: "You hit the nail on the head with your analysis. (คุณวิเคราะห์ได้ตรงจุดเป๊ะเลย)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "get cold feet", th: "จู่ๆ ก็เกิดกลัวขึ้นมา / ไม่กล้าทำ", ex: "He got cold feet right before his big speech. (จู่ๆ เขาก็เกิดประหม่าขึ้นมาทันทีก่อนขึ้นพูดสุนทรพจน์)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "bite the bullet", th: "จำใจทำ / กัดฟันสู้ในสิ่งที่เลี่ยงไม่ได้", ex: "I hate going to the dentist, so I just have to bite the bullet. (ฉันเกลียดการไปหาหมอฟัน แต่ก็ต้องกัดฟันไป)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "call it a day", th: "พอแค่นี้สำหรับวันนี้ / เลิกงาน", ex: "We've been working for ten hours; let's call it a day. (เราทำงานมาสิบชั่วโมงแล้ว วันนี้พอแค่นี้เถอะ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "in hot water", th: "ตกที่นั่งลำบาก / มีปัญหา", ex: "He found himself in hot water after missing the deadline. (เขาตกที่นั่งลำบากหลังจากส่งงานไม่ทันกำหนด)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "on thin ice", th: "อยู่ในสถานการณ์เสี่ยง", ex: "You're on thin ice by arriving late again today. (คุณกำลังอยู่ในสถานการณ์เสี่ยงนะที่มาสายอีกแล้ววันนี้)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "face the music", th: "ยอมรับผลกรรม / เผชิญหน้ากับความผิดที่ทำไว้", ex: "After cheating on the exam, he had to face the music. (หลังจากโกงข้อสอบ เขาก็ต้องยอมรับผลที่ตามมา)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "jump the gun", th: "รีบร้อนเกินไป / ชิงลงมือก่อนเวลาอันควร", ex: "Don't jump the gun before we get the official confirmation. (อย่ารีบร้อนเกินไปก่อนที่เราจะได้รับการยืนยันอย่างเป็นทางการ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "hit the roof", th: "โกรธจัด / โมโหสุดขีด", ex: "Dad will hit the roof when he sees the broken window. (พ่อต้องโมโหสุดขีดแน่ถ้าเห็นหน้าต่างแตก)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "water under the bridge", th: "เรื่องที่ผ่านไปแล้ว (ไม่ติดใจเอาความ)", ex: "We argued years ago, but that's all water under the bridge now. (เราเคยทะเลาะกันเมื่อหลายปีก่อน แต่ตอนนี้เรื่องมันผ่านไปแล้ว)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "break even", th: "เท่าทุน (ไม่กำไรไม่ขาดทุน)", ex: "The restaurant needs a year to break even. (ร้านอาหารต้องใช้เวลาหนึ่งปีกว่าจะคืนทุน)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "get the hang of it", th: "เริ่มจับทางได้ / เริ่มคล่อง", ex: "Driving a manual car is hard at first, but you'll get the hang of it. (ขับรถเกียร์ธรรมดาแรกๆ ก็ยาก แต่เดี๋ยวคุณก็จับทางได้เอง)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "keep your cool", th: "ใจเย็นๆ / ควบคุมสติอารมณ์", ex: "It's important to keep your cool during an emergency. (สิ่งสำคัญคือต้องใจเย็นๆ ในช่วงเหตุฉุกเฉิน)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "a double-edged sword", th: "ดาบสองคม (มีทั้งข้อดีและข้อเสีย)", ex: "Fame can be a double-edged sword. (ชื่อเสียงอาจเป็นดาบสองคมได้)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "walk on eggshells", th: "ระมัดระวังทุกคำพูดและการกระทำ (เกร็งมาก)", ex: "Everyone walks on eggshells when the boss is in a bad mood. (ทุกคนต้องระวังตัวแจเวลาเจ้านายอารมณ์ไม่ดี)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "wipe the slate clean", th: "ลืมเรื่องเก่าๆ แล้วเริ่มต้นใหม่ทั้งหมด", ex: "Let's forgive each other and wipe the slate clean. (เรามาให้อภัยกันและเริ่มต้นใหม่ทั้งหมดเถอะ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "at face value", th: "เชื่อตามที่เห็นผิวเผิน", ex: "Don't take everything you read online at face value. (อย่าเชื่อทุกอย่างที่อ่านเจอในเน็ตแบบผิวเผิน)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "make ends meet", th: "หาเงินให้พอใช้จ่ายในแต่ละเดือน", ex: "With rising prices, many families struggle to make ends meet. (เมื่อของแพงขึ้น หลายครอบครัวก็ดิ้นรนหาเงินให้พอใช้)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "at a crossroads", th: "อยู่ตรงจุดเปลี่ยนที่ต้องตัดสินใจเลือกทาง", ex: "After graduating, I found myself at a crossroads in my career. (หลังเรียนจบ ฉันพบว่าตัวเองอยู่ตรงจุดที่ต้องตัดสินใจเลือกเส้นทางอาชีพ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "burn bridges", th: "ตัดขาดความสัมพันธ์ (จนกลับมาดีกันไม่ได้)", ex: "Don't burn bridges when leaving your current job. (อย่าตัดขาดความสัมพันธ์ที่ดีเวลาลาออกจากงานปัจจุบัน)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "call the shots", th: "เป็นคนคุมเกม / มีอำนาจตัดสินใจ", ex: "She's the manager, so she gets to call the shots here. (เธอเป็นผู้จัดการ ดังนั้นเธอจึงเป็นคนตัดสินใจที่นี่)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "drop the ball", th: "ทำพลาด / ละเลยหน้าที่", ex: "We can't afford to drop the ball on this important client. (เราจะทำพลาดกับลูกค้ารายสำคัญรายนี้ไม่ได้เด็ดขาด)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "go against the grain", th: "สวนกระแส / ขัดกับความเชื่อทั่วไป", ex: "His decision to quit college went against the grain. (การตัดสินใจลาออกจากมหาวิทยาลัยของเขาสวนกระแสสังคม)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "hit home", th: "กระทบใจอย่างแรง / ทำให้ตระหนักจริงจัง", ex: "The documentary about ocean plastic really hit home. (สารคดีเกี่ยวกับขยะพลาสติกในทะเลกระทบใจฉันอย่างจัง)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "move the goalposts", th: "เปลี่ยนกติกากลางคัน (อย่างไม่เป็นธรรม)", ex: "Every time we meet the target, they move the goalposts. (ทุกครั้งที่เราทำยอดได้ตามเป้า พวกเขาก็เปลี่ยนกติกาใหม่ทุกที)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "off the hook", th: "รอดตัว / พ้นผิด", ex: "The witness's testimony let him off the hook. (คำให้การของพยานทำให้เขารอดพ้นความผิด)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "steal the show / steal sb's thunder", th: "เด่นแย่งซีน", ex: "The young dancer completely stole the show. (นักเต้นรุ่นเยาว์แย่งซีนไปเต็มๆ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "stick to your guns", th: "ยืนกรานในจุดยืนของตัวเอง", ex: "Even when criticized, she stuck to her guns. (แม้จะถูกวิจารณ์ เธอก็ยังคงยืนกรานในจุดยืนของตัวเอง)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "take the plunge", th: "ตัดสินใจลงมือทำเรื่องใหญ่/เสี่ยง", ex: "After years of planning, they finally took the plunge and opened a café. (หลังจากวางแผนมาหลายปี ในที่สุดพวกเขาก็ตัดสินใจเปิดคาเฟ่)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "throw someone under the bus", th: "ขายเพื่อน / โยนความผิดให้คนอื่นเพื่อเอาตัวรอด", ex: "He threw his coworker under the bus to avoid being fired. (เขาโยนความผิดให้เพื่อนร่วมงานเพื่อจะได้ไม่ถูกไล่ออก)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "turn the tables", th: "พลิกเกม / กลับกลายเป็นฝ่ายได้เปรียบ", ex: "The team scored twice in the final minutes to turn the tables. (ทีมยิงได้สองประตูในนาทีสุดท้ายเพื่อพลิกเกมกลับมาชนะ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "read between the lines", th: "ตีความหมายแฝง / อ่านใจความที่ซ่อนอยู่", ex: "Reading between the lines, I don't think she wants to go. (ถ้าตีความจากคำพูดแฝง ฉันไม่คิดว่าเธออยากไปหรอก)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "rock the boat", th: "สร้างความวุ่นวาย / ทำให้เสียสมดุล", ex: "Everything is going smoothly, so please don't rock the boat. (ทุกอย่างกำลังไปได้สวย อย่าเพิ่งสร้างความวุ่นวายเลย)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "speak volumes", th: "สื่อความหมายชัดเจนโดยไม่ต้องพูด", ex: "His silence spoke volumes about his disappointment. (ความเงียบของเขาสื่อความหมายชัดเจนถึงความผิดหวัง)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "weather the storm", th: "ฝ่าฟันอุปสรรค/วิกฤตไปให้ได้", ex: "Small businesses had to adapt to weather the economic storm. (ธุรกิจขนาดเล็กต้องปรับตัวเพื่อฝ่าฟันวิกฤตเศรษฐกิจ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "get the short end of the stick", th: "โดนเอาเปรียบ / เสียเปรียบ", ex: "Consumers often get the short end of the stick when prices rise. (ผู้บริโภคมักเป็นฝ่ายเสียเปรียบเวลาสินค้าขึ้นราคา)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "jump on the bandwagon", th: "แห่ทำตามกระแส", ex: "Many brands are jumping on the bandwagon of eco-friendly packaging. (หลายแบรนด์กำลังแห่ทำตามกระแสบรรจุภัณฑ์รักษ์โลก)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "a wild goose chase", th: "การเสียเวลาไล่ตามสิ่งที่เป็นไปไม่ได้", ex: "Searching for that lost key in the dark was a wild goose chase. (การหากุญแจที่หายไปในความมืดเป็นการเสียเวลาเปล่า)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "a bull in a china shop", th: "คนซุ่มซ่าม / ทำอะไรไม่ระวัง", ex: "Be careful with those glasses; you're like a bull in a china shop! (ระวังแก้วพวกนั้นหน่อย คุณซุ่มซ่ามมากเลย!)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "smell a rat", th: "รู้สึกทะแม่งๆ / สงสัยว่ามีอะไรไม่ชอบมาพากล", ex: "When he offered a huge discount with no reason, I smelled a rat. (พอเขาเสนอส่วนลดมหาศาลโดยไม่มีเหตุผล ฉันก็รู้สึกทะแม่งๆ ทันที)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "play it by ear", th: "ว่ากันไปตามสถานการณ์เฉพาะหน้า", ex: "We don't have a strict schedule; we'll just play it by ear. (เราไม่มีตารางเวลาตายตัว เดี๋ยวค่อยว่ากันไปตามสถานการณ์)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "fall on deaf ears", th: "พูดไปก็ไม่มีใครฟัง / ไม่ได้รับความสนใจ", ex: "Our warnings about safety fell on deaf ears. (คำเตือนเรื่องความปลอดภัยของเราไม่มีใครใส่ใจฟังเลย)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "a taste of your own medicine", th: "โดนเอาคืนแบบเดียวกับที่เคยทำกับคนอื่น", ex: "He is always late, so we gave him a taste of his own medicine. (เขามาสายประจำ เราเลยแกล้งมาสายให้เขาโดนแบบเดียวกันบ้าง)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "cool as a cucumber", th: "ใจเย็นมาก / สุขุมไม่ตื่นตระหนก", ex: "Despite the pressure, she remained as cool as a cucumber. (แม้จะมีความกดดัน เธอก็ยังคงใจเย็นสุดๆ)" },
+    { cat: "4", catName: "หมวด 4: Idioms สำนวนที่เจอบ่อย", en: "give someone the cold shoulder", th: "เมินเฉย / ทำเย็นชาใส่", ex: "She gave me the cold shoulder after our disagreement. (เธอทำเย็นชาใส่ฉันหลังจากที่เราเห็นไม่ตรงกัน)" }
+  ];
+
+  const allCards = rawData.map((item, idx) => ({ id: idx + 1, ...item }));
+  document.getElementById("totalSubtitle").textContent = `รวมทั้งหมด ${allCards.length} คำ (ปัดขวา = รู้ / ปัดซ้าย = ทวน)`;
+
+  let deck = [];
+  let currentIndex = 0;
+  let knownList = [];
+  let unknownList = [];
+  let isReviewMode = false;
+  let isAnimating = false;
+
+  const flashcard = document.getElementById("flashcard");
+  const swipeWrapper = document.getElementById("swipeWrapper");
+  const stampKnown = document.getElementById("stampKnown");
+  const stampUnknown = document.getElementById("stampUnknown");
+  const idiomText = document.getElementById("idiomText");
+  const meaningText = document.getElementById("meaningText");
+  const exampleText = document.getElementById("exampleText");
+  const cardCatFront = document.getElementById("cardCatFront");
+  const cardCatBack = document.getElementById("cardCatBack");
+  const cardNumFront = document.getElementById("cardNumFront");
+  const cardNumBack = document.getElementById("cardNumBack");
+  const counterText = document.getElementById("counterText");
+  const progressFill = document.getElementById("progressFill");
+  const modeBadge = document.getElementById("modeBadge");
+  const studyArea = document.getElementById("studyArea");
+  const summaryArea = document.getElementById("summaryArea");
+
+  function initDeck(cards, review = false) {
+    deck = [...cards];
+    currentIndex = 0;
+    knownList = [];
+    unknownList = [];
+    isReviewMode = review;
+    isAnimating = false;
+
+    studyArea.style.display = "block";
+    summaryArea.style.display = "none";
+    modeBadge.innerHTML = isReviewMode ? '<span class="badge-review">โหมดทวนคำที่ปัดซ้าย</span>' : '';
+
+    renderCard(true);
+  }
+
+  function changeCategory() {
+    const selected = document.getElementById("categorySelect").value;
+    const filtered = selected === "all"
+      ? allCards
+      : allCards.filter(item => item.cat === selected);
+    initDeck(filtered, false);
+  }
+
+  function shuffleDeck() {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    currentIndex = 0;
+    knownList = [];
+    unknownList = [];
+    studyArea.style.display = "block";
+    summaryArea.style.display = "none";
+    renderCard(true);
+  }
+
+  function resetCardPosition() {
+    swipeWrapper.classList.add("dragging");
+    swipeWrapper.style.transform = "translateX(0px) rotate(0deg)";
+    swipeWrapper.style.opacity = "1";
+    stampKnown.style.opacity = "0";
+    stampUnknown.style.opacity = "0";
+    void swipeWrapper.offsetWidth;
+    swipeWrapper.classList.remove("dragging");
+  }
+
+  function renderCard(instant = false) {
+    flashcard.classList.remove("is-flipped");
+    resetCardPosition();
+    const item = deck[currentIndex];
+
+    const updateContent = () => {
+      idiomText.textContent = item.en;
+      meaningText.textContent = item.th;
+      exampleText.textContent = item.ex;
+      cardCatFront.textContent = item.catName;
+      cardCatBack.textContent = item.catName;
+      cardNumFront.textContent = `#${item.id}`;
+      cardNumBack.textContent = `#${item.id}`;
+    };
+
+    if (instant) {
+      updateContent();
+    } else {
+      setTimeout(updateContent, 60);
+    }
+
+    counterText.textContent = `การ์ดที่ ${currentIndex + 1} / ${deck.length}`;
+    const percent = (currentIndex / deck.length) * 100;
+    progressFill.style.width = `${percent}%`;
+  }
+
+  function flipCard() {
+    if (isAnimating) return;
+    flashcard.classList.toggle("is-flipped");
+  }
+
+  function triggerSwipe(direction) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const isRight = direction === "right";
+    const flyX = isRight ? window.innerWidth * 1.1 : -window.innerWidth * 1.1;
+    const rotateDeg = isRight ? 18 : -18;
+
+    stampKnown.style.opacity = isRight ? "1" : "0";
+    stampUnknown.style.opacity = isRight ? "0" : "1";
+
+    swipeWrapper.classList.remove("dragging");
+    swipeWrapper.style.transform = `translateX(${flyX}px) rotate(${rotateDeg}deg)`;
+    swipeWrapper.style.opacity = "0";
+
+    setTimeout(() => {
+      const currentCard = deck[currentIndex];
+      if (isRight) {
+        knownList.push(currentCard);
+      } else {
+        unknownList.push(currentCard);
+      }
+
+      currentIndex++;
+      isAnimating = false;
+      if (currentIndex < deck.length) {
+        renderCard(true);
+      } else {
+        showSummary();
+      }
+    }, 260);
+  }
+
+  // Touch & Mouse Swipe Gesture Handling
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let isDragging = false;
+  let hasMoved = false;
+
+  const scene = document.getElementById("cardScene");
+
+  function onPointerDown(e) {
+    if (isAnimating) return;
+    const point = e.touches ? e.touches[0] : e;
+    startX = point.clientX;
+    startY = point.clientY;
+    currentX = 0;
+    isDragging = true;
+    hasMoved = false;
+    swipeWrapper.classList.add("dragging");
+  }
+
+  function onPointerMove(e) {
+    if (!isDragging || isAnimating) return;
+    const point = e.touches ? e.touches[0] : e;
+    const dx = point.clientX - startX;
+    const dy = point.clientY - startY;
+
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+      hasMoved = true;
+    }
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (e.cancelable) e.preventDefault();
+      currentX = dx;
+      const rotate = dx * 0.05;
+      swipeWrapper.style.transform = `translateX(${dx}px) rotate(${rotate}deg)`;
+
+      const threshold = 95;
+      if (dx > 15) {
+        stampKnown.style.opacity = Math.min(dx / threshold, 1).toFixed(2);
+        stampUnknown.style.opacity = "0";
+      } else if (dx < -15) {
+        stampUnknown.style.opacity = Math.min(Math.abs(dx) / threshold, 1).toFixed(2);
+        stampKnown.style.opacity = "0";
+      } else {
+        stampKnown.style.opacity = "0";
+        stampUnknown.style.opacity = "0";
+      }
+    }
+  }
+
+  function onPointerUp() {
+    if (!isDragging) return;
+    isDragging = false;
+    swipeWrapper.classList.remove("dragging");
+
+    if (!hasMoved) {
+      flipCard();
+      return;
+    }
+
+    const swipeThreshold = 90;
+    if (currentX > swipeThreshold) {
+      triggerSwipe("right");
+    } else if (currentX < -swipeThreshold) {
+      triggerSwipe("left");
+    } else {
+      resetCardPosition();
+    }
+  }
+
+  scene.addEventListener("touchstart", onPointerDown, { passive: true });
+  scene.addEventListener("touchmove", onPointerMove, { passive: false });
+  scene.addEventListener("touchend", onPointerUp);
+
+  scene.addEventListener("mousedown", onPointerDown);
+  window.addEventListener("mousemove", onPointerMove);
+  window.addEventListener("mouseup", onPointerUp);
+
+  // Keyboard shortcuts (Left / Right / Space)
+  window.addEventListener("keydown", (e) => {
+    if (studyArea.style.display === "none") return;
+    if (e.key === "ArrowRight") triggerSwipe("right");
+    else if (e.key === "ArrowLeft") triggerSwipe("left");
+    else if (e.key === " ") { e.preventDefault(); flipCard(); }
+  });
+
+  function showSummary() {
+    progressFill.style.width = "100%";
+    studyArea.style.display = "none";
+    summaryArea.style.display = "block";
+
+    document.getElementById("knownCount").textContent = knownList.length;
+    document.getElementById("unknownCount").textContent = unknownList.length;
+
+    const reviewBtn = document.getElementById("reviewBtn");
+    if (unknownList.length > 0) {
+      reviewBtn.style.display = "flex";
+      reviewBtn.textContent = `🔁 ทวนเฉพาะคำที่ปัดซ้าย (${unknownList.length} คำ)`;
+      document.getElementById("summaryTitle").textContent = "จบรอบนี้แล้ว!";
+      document.getElementById("summaryDesc").textContent = "มาทวนคำศัพท์และสำนวนที่ปัดซ้ายเก็บไว้กันต่อได้เลย";
+    } else {
+      reviewBtn.style.display = "none";
+      document.getElementById("summaryTitle").textContent = "ยอดเยี่ยม! จำได้ครบทุกคำ 🎉";
+      document.getElementById("summaryDesc").textContent = "คุณปัดขวาจำได้ครบ 100% แล้ว";
+    }
+  }
+
+  function startReview() {
+    if (unknownList.length > 0) {
+      initDeck(unknownList, true);
+    }
+  }
+
+  changeCategory();
+</script>
+</body>
+</html>
